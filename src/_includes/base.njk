@@ -27,8 +27,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script type="module" src="/assets/taalkeuze.js"></script>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | versie }}">
+  <script type="module" src="{{ '/assets/taalkeuze.js' | versie }}"></script>
 </head>
 <body{% if pagina == "home" %} class="thuis"{% endif %}>
   <a class="skip" href="#inhoud">{{ t.hulp.inhoud }}</a>

@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 
 // Online staat de site misschien in een submap (gebruiker.github.io/repo/).
@@ -6,6 +8,13 @@ const pathPrefix = `/${process.env.PATH_PREFIX ?? ""}/`.replace(/\/+/g, "/");
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
+
+  // Zet een code achter stijl en scripts die mee verandert met de inhoud. Zo toont
+  // een browser na een update nooit de nieuwe pagina met een oude, bewaarde stijl.
+  eleventyConfig.addFilter("versie", (pad) => {
+    const code = createHash("md5").update(readFileSync(`src${pad}`)).digest("hex").slice(0, 8);
+    return `${pad}?v=${code}`;
+  });
 
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({

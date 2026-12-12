@@ -133,6 +133,7 @@ a:hover { color: var(--code); }
 @media (max-width: 43.5rem) {
   /* Op een telefoon past de taalkeuze niet achter Contact: ze staat dan naast de naam */
   .kop nav { order: 1; flex-basis: 100%; margin-left: 0; }
+  .kop nav ul { justify-content: flex-end; }
 }
 @media (max-width: 24rem) {
   .kop { gap: 0 0.75rem; font-size: 0.875rem; }
