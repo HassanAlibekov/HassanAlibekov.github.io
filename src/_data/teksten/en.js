@@ -64,7 +64,7 @@ export default {
       },
       {
         slug: "heraanbiedingen",
-        periode: "2026",
+        periode: "Cebeo, 2026",
         titel: "Automating repeat deliveries",
         beschrijving: "Delivering materials a second time, but automated.",
         delen: [

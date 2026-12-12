@@ -34,6 +34,13 @@
   <a class="skip" href="#inhoud">{{ t.hulp.inhoud }}</a>
   <header class="kop">
     <a class="kop__naam" href="{{ taal.paden.home }}">{{ site.naam }}</a>
+    <nav aria-label="{{ t.hulp.hoofdmenu }}">
+      <ul>
+        {%- for naam in ["over", "projecten", "contact"] %}
+        <li><a href="{{ taal.paden[naam] }}"{% if page.url == taal.paden[naam] %} aria-current="page"{% elif taal.paden[naam] in page.url %} aria-current="true"{% endif %}>{{ t.menu[naam] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
     <details class="taal">
       <summary aria-label="{{ t.hulp.taal }}: {{ taal.naam }}">{{ taal.code | upper }}</summary>
       <ul>
@@ -42,13 +49,6 @@
         {%- endfor %}
       </ul>
     </details>
-    <nav aria-label="{{ t.hulp.hoofdmenu }}">
-      <ul>
-        {%- for naam in ["over", "projecten", "contact"] %}
-        <li><a href="{{ taal.paden[naam] }}"{% if page.url == taal.paden[naam] %} aria-current="page"{% elif taal.paden[naam] in page.url %} aria-current="true"{% endif %}>{{ t.menu[naam] }}</a></li>
-        {%- endfor %}
-      </ul>
-    </nav>
   </header>
   <main id="inhoud" tabindex="-1">
     {{ content | safe }}

@@ -124,11 +124,16 @@ a:hover { color: var(--code); }
   border-radius: 12px;
 }
 .kop__naam { font: 900 1.25rem/1.2 var(--punt); font-variation-settings: "ROND" 100; color: var(--wit); text-decoration: none; padding: 0.5rem 0; }
+.kop nav { margin-left: auto; }
 .kop nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
 .kop nav li a { display: block; padding: 0.55rem 0; text-decoration: none; }
 .kop nav li a[aria-current] { color: var(--code); }
 .kop nav li:last-child a { padding: 0.55rem 1rem; color: #000; background: var(--wit); border-radius: 8px; font-weight: 600; }
 .kop nav li:last-child a:hover, .kop nav li:last-child a[aria-current] { background: var(--code); }
+@media (max-width: 43.5rem) {
+  /* Op een telefoon past de taalkeuze niet achter Contact: ze staat dan naast de naam */
+  .kop nav { order: 1; flex-basis: 100%; margin-left: 0; }
+}
 @media (max-width: 24rem) {
   .kop { gap: 0 0.75rem; font-size: 0.875rem; }
   .kop__naam { font-size: 1.125rem; }
@@ -137,7 +142,7 @@ a:hover { color: var(--code); }
 }
 
 /* Taalkeuze */
-.taal { position: relative; margin-left: auto; }
+.taal { position: relative; }
 .taal summary { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; list-style: none; border: 1px solid var(--lijn); border-radius: 8px; cursor: pointer; }
 .taal summary::-webkit-details-marker { display: none; }
 .taal summary::after { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); }

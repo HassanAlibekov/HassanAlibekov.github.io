@@ -65,7 +65,7 @@ export default {
       },
       {
         slug: "heraanbiedingen",
-        periode: "2026",
+        periode: "Cebeo, 2026",
         titel: "Automatisering van heraanbiedingen",
         beschrijving: "Materiaal opnieuw aanbieden, maar dan automatisch.",
         delen: [

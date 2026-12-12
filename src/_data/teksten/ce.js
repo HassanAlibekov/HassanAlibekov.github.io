@@ -65,7 +65,7 @@ export default {
       },
       {
         slug: "heraanbiedingen",
-        periode: "2026",
+        periode: "Cebeo, 2026",
         titel: "Юха дӏакхачор автоматизаци яр",
         beschrijving: "Товар юха дӏакхачор, амма автоматически.",
         delen: [

@@ -64,7 +64,7 @@ export default {
       },
       {
         slug: "heraanbiedingen",
-        periode: "2026",
+        periode: "Cebeo, 2026",
         titel: "Automatisation des secondes présentations",
         beschrijving: "Présenter à nouveau le matériel, mais de façon automatique.",
         delen: [
