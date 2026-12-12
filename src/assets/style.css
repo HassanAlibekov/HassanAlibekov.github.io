@@ -204,8 +204,17 @@ a:hover { color: var(--code); }
 .lijst__tekst { padding: 1.25rem; }
 .lijst li h2 { margin-top: 0.5rem; font: 700 1.25rem/1.35 "JetBrains Mono", ui-monospace, monospace; font-variation-settings: normal; }
 .lijst a { text-decoration: none; }
-.lijst a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.lijst button { padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.lijst button:hover { color: var(--code); }
+.lijst a::after, .lijst button::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
 .lijst h2 + p { margin-top: 0.5rem; max-width: 40em; }
+/* Projecten die nog niet open zijn: "Loading…" over de tekening, met een balk die blijft hangen */
+.laden { position: absolute; top: 0; left: 0; right: 0; padding: 0.5rem 1rem 0.75rem; color: var(--code); font-weight: 600; background: var(--grond); opacity: 0; }
+.laden::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 92%; background: var(--code); }
+.laadt .laden { opacity: 1; }
+.laadt .laden::after { animation: laden 5s cubic-bezier(0.1, 0.7, 0.3, 1); }
+@keyframes laden { from { width: 0; } }
+@media (prefers-reduced-motion: reduce) { .laadt .laden::after { animation: none; } }
 /* Naast elkaar zodra er plaats is, en dan vullen de panelen het scherm */
 @media (min-width: 48rem) {
   main:has(> .lijst) { display: flex; flex-direction: column; padding-top: clamp(1.5rem, 6vh, 4.5rem); padding-bottom: 1.5rem; }

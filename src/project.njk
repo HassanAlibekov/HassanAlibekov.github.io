@@ -8,7 +8,10 @@
     alias: "item",
     // Maakt één pagina per project per taal, uit src/_data/teksten/.
     before: (talen, data) =>
-      talen.flatMap((taal) => data.teksten[taal.code].projecten.lijst.map((project) => ({ taal, project }))),
+      talen.flatMap((taal) =>
+        data.teksten[taal.code].projecten.lijst
+          .filter((project) => !data.site.ladend.includes(project.slug))
+          .map((project) => ({ taal, project }))),
   },
   permalink: "{{ item.taal.paden.projecten }}{{ item.project.slug }}/",
 }

@@ -50,6 +50,7 @@ export default {
     titel: "Проекташ",
     beschrijving: "Khasan Alibekov: проекташ.",
     alle: "Массо а проект",
+    laden: "Loading…",
     lijst: [
       {
         slug: "planningssysteem",

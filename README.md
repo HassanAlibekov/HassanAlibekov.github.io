@@ -24,6 +24,8 @@ Alle teksten staan in `src/_data/teksten/`, met één bestand per taal: `nl.js`,
 
 Een project toevoegen: kopieer in elk taalbestand een blok onder `projecten` → `lijst` en geef het overal dezelfde `slug`. De pagina's ontstaan vanzelf. De tekening in het vak staat onder die slug in `src/assets/tekeningen.js`; zonder tekening zie je alleen vallende code.
 
+Staat een project bij `ladend` in `src/_data/site.js`, dan opent het niet: een klik toont alleen "Loading…". Haal de naam daar weg om het project te openen.
+
 | Wat | Waar |
 |---|---|
 | Naam en e-mailadres | `src/_data/site.js` |

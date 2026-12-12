@@ -49,6 +49,7 @@ export default {
     titel: "Projets",
     beschrijving: "Les projets construits par Khasan Alibekov.",
     alle: "Tous les projets",
+    laden: "Chargement…",
     lijst: [
       {
         slug: "planningssysteem",

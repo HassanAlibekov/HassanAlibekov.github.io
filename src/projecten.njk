@@ -17,11 +17,18 @@ permalink: "{{ taal.paden.projecten }}"
     <div class="lijst__beeld"><canvas data-tekening="{{ project.slug }}" aria-hidden="true"></canvas></div>
     <div class="lijst__tekst">
       <p class="meta">{{ project.periode }}</p>
+      {%- if project.slug in site.ladend %}
+      <h2><button type="button" data-laden="{{ t.laden }}">{{ project.titel }}</button></h2>
+      <p>{{ project.beschrijving }}</p>
+      <p class="laden" role="status"></p>
+      {%- else %}
       <h2><a href="{{ taal.paden.projecten }}{{ project.slug }}/">{{ project.titel }}</a></h2>
       <p>{{ project.beschrijving }}</p>
+      {%- endif %}
     </div>
   </li>
   {%- endfor %}
 </ul>
 
 <script type="module" src="/assets/tekeningen.js"></script>
+<script type="module" src="/assets/laden.js"></script>
