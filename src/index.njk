@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagina: home
+pagination:
+  data: talen
+  size: 1
+  alias: taal
+permalink: "{{ taal.paden.home }}"
+---
+{% set t = teksten[taal.code].home %}
+<header class="start">
+  <h1>{{ t.kop }}</h1>
+  <p class="intro">{{ t.intro }}</p>
+  <a class="knop" href="{{ taal.paden.projecten }}">{{ t.knop }}</a>
+</header>
+
+<div class="rit">
+  <canvas id="vrachtwagen" data-woord="{{ t.woord }}" role="img" aria-label="{{ t.vrachtwagen }}"></canvas>
+  <button type="button" id="rit-knop" data-pauzeer="{{ t.pauzeer }}" data-rijden="{{ t.rijden }}" hidden>{{ t.pauzeer }}</button>
+</div>
+
+<script type="module" src="/assets/vrachtwagen.js"></script>

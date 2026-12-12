@@ -1,0 +1,53 @@
+---
+layout: base.njk
+pagina: over
+pagination:
+  data: talen
+  size: 1
+  alias: taal
+permalink: "{{ taal.paden.over }}"
+---
+{% set t = teksten[taal.code].over %}
+{% macro feiten(rijen) %}
+<dl class="feiten">
+  {%- for rij in rijen %}
+  <div><dt>{{ rij.naam }}{% if rij.noot %} <sup>{{ rij.noot }}</sup>{% endif %}</dt><dd>{{ rij.waar }}</dd></div>
+  {%- endfor %}
+</dl>
+{% endmacro %}
+<header class="paginakop">
+  <h1>{{ t.kop }}</h1>
+  <p class="intro">{{ t.intro }}</p>
+</header>
+
+<section class="sectie">
+  <h2>{{ t.route }}</h2>
+  <ol class="route">
+    {%- for halte in t.haltes %}
+    <li{% if halte.status %} class="{{ halte.status }}"{% endif %}{% if halte.status == "nu" %} aria-current="step"{% endif %}>
+      <p class="meta">{{ halte.periode }}</p>
+      <h3>{{ halte.titel }}</h3>
+      <p>{{ halte.plaats }}</p>
+      {%- if halte.info %}
+      <p class="meta">{{ halte.info }}</p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="sectie">
+  <h2>{{ t.opleidingenKop }}</h2>
+  {{ feiten(t.opleidingen) }}
+</section>
+
+<div class="sectie kolommen">
+  <section>
+    <h2>{{ t.vaardighedenKop }}</h2>
+    {{ feiten(t.vaardigheden) }}
+  </section>
+  <section>
+    <h2>{{ t.talenKop }}</h2>
+    {{ feiten(t.talen) }}
+  </section>
+</div>

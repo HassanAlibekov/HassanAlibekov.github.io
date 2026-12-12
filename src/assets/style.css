@@ -1,0 +1,266 @@
+@font-face {
+  font-family: "Doto";
+  src: url("fonts/doto.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+/* Cyrillisch voor Russisch en Tsjetsjeens. Doto kent dat schrift niet, Handjet wel. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-cyrillisch.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-cyrillisch-extra.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0460-052F;
+}
+@font-face {
+  font-family: "Handjet";
+  src: url("fonts/handjet.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Handjet";
+  src: url("fonts/handjet-cyrillisch.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Handjet";
+  src: url("fonts/handjet-cyrillisch-extra.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0460-052F;
+}
+
+:root {
+  color-scheme: dark;
+  --grond: #000000;
+  --vlak: #0f0f0f;
+  --lijn: #2a2a2a;
+  --rand: #767676;
+  --tekst: #d7d7d7;
+  --zacht: #a0a0a0;
+  --wit: #ffffff;
+  --code: #4dff88;
+  --fout: #ff9b8f;
+  --marge: clamp(1rem, 4vw, 3rem);
+  --breed: 72rem;
+  --punt: "Doto", "JetBrains Mono", ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--grond) radial-gradient(circle, #4a4a4a 1px, transparent 1.5px) center top / 8.5rem 8.5rem;
+  color: var(--tekst);
+  font: 400 1rem/1.65 "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-variant-ligatures: none;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--breed) + 2 * var(--marge));
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 4.5rem) var(--marge) 6rem;
+}
+main:focus { outline: none; }
+
+h1, h2, h3 { color: var(--wit); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1, h2 { font-family: var(--punt); font-weight: 900; font-variation-settings: "ROND" 100; }
+h1 { font-size: clamp(2.1rem, 6.5vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
+h1:lang(ru), h1:lang(ce), h2:lang(ru), h2:lang(ce) { font-family: "Handjet", "JetBrains Mono", monospace; font-weight: 500; font-variation-settings: "ELSH" 2; }
+h1:lang(ru), h1:lang(ce) { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1; }
+h2:lang(ru), h2:lang(ce) { font-size: clamp(2rem, 5vw, 2.75rem); }
+h3 { font-size: 1.125rem; font-weight: 700; }
+p { margin: 0; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+a:hover { color: var(--code); }
+:focus-visible { outline: 2px solid var(--code); outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: absolute; left: -999rem; padding: 0.75rem 1rem; background: var(--wit); color: #000; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 3; }
+
+/* Kop */
+.kop {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  width: calc(100% - 2 * var(--marge));
+  max-width: var(--breed);
+  margin: 0.75rem auto 0;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  background: var(--vlak);
+  border: 1px solid #1c1c1c;
+  border-radius: 12px;
+}
+.kop__naam { font: 900 1.25rem/1.2 var(--punt); font-variation-settings: "ROND" 100; color: var(--wit); text-decoration: none; padding: 0.5rem 0; }
+.kop nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
+.kop nav li a { display: block; padding: 0.55rem 0; text-decoration: none; }
+.kop nav li a[aria-current] { color: var(--code); }
+.kop nav li:last-child a { padding: 0.55rem 1rem; color: #000; background: var(--wit); border-radius: 8px; font-weight: 600; }
+.kop nav li:last-child a:hover, .kop nav li:last-child a[aria-current] { background: var(--code); }
+@media (max-width: 24rem) {
+  .kop { gap: 0 0.75rem; font-size: 0.875rem; }
+  .kop__naam { font-size: 1.125rem; }
+  .kop nav ul { gap: 0 0.9rem; }
+  .kop nav li:last-child a { padding-inline: 0.75rem; }
+}
+
+/* Taalkeuze */
+.taal { position: relative; margin-left: auto; }
+.taal summary { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; list-style: none; border: 1px solid var(--lijn); border-radius: 8px; cursor: pointer; }
+.taal summary::-webkit-details-marker { display: none; }
+.taal summary::after { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); }
+.taal summary:hover, .taal[open] summary { color: var(--wit); border-color: var(--rand); }
+.taal ul { position: absolute; right: 0; top: calc(100% + 0.5rem); min-width: 11rem; margin: 0; padding: 0.4rem; list-style: none; background: var(--vlak); border: 1px solid var(--rand); border-radius: 12px; }
+.taal li a { display: block; padding: 0.5rem 0.75rem; border-radius: 8px; text-decoration: none; }
+.taal li a:hover { background: var(--lijn); }
+.taal li a[aria-current] { color: var(--code); }
+
+/* Gedeeld */
+.paginakop { max-width: 52rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.intro { margin-top: 1.25rem; max-width: 40em; }
+.meta { color: var(--zacht); font-size: 0.9375rem; }
+.paginakop .meta { margin-bottom: 0.75rem; }
+.sectie { margin-top: clamp(4rem, 9vw, 7rem); }
+.sectie > h2, .kolommen h2 { margin-bottom: 1.75rem; }
+.terug { margin-top: 3rem; }
+.knop {
+  display: inline-block;
+  justify-self: start;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: #000;
+  background: var(--wit);
+  border: 0;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.knop:hover { color: #000; background: var(--code); }
+
+/* Home */
+.start .knop { margin-top: 1.75rem; }
+
+/* De homepagina vult precies één scherm. Alleen op heel lage schermen kun je scrollen. */
+.thuis { height: 100vh; height: 100dvh; min-height: 0; }
+.thuis main { display: flex; flex-direction: column; padding-top: clamp(1.5rem, 6vh, 4.5rem); padding-bottom: 1rem; }
+
+/* De vrachtwagen van code krijgt de resterende hoogte, over de volle breedte van het scherm */
+.rit { position: relative; flex: 1; min-height: 11rem; width: 100vw; margin: 1rem 0 0 calc(50% - 50vw); }
+.rit canvas { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 2.75rem); }
+.rit button {
+  position: absolute;
+  bottom: 0;
+  right: max(var(--marge), calc(50vw - var(--breed) / 2));
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--zacht);
+  background: var(--vlak);
+  border: 1px solid var(--lijn);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.rit button:hover { color: var(--wit); border-color: var(--rand); }
+
+/* Projecten als panelen: boven een tekening van code, onder de tekst */
+.lijst { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.lijst li { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--vlak); border: 1px solid var(--lijn); border-radius: 12px; }
+.lijst li:hover, .lijst li:focus-within { border-color: var(--code); }
+.lijst__beeld { position: relative; flex: 1; min-height: 13rem; background: var(--grond); border-bottom: 1px solid var(--lijn); }
+.lijst__beeld canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lijst__tekst { padding: 1.25rem; }
+.lijst li h2 { margin-top: 0.5rem; font: 700 1.25rem/1.35 "JetBrains Mono", ui-monospace, monospace; font-variation-settings: normal; }
+.lijst a { text-decoration: none; }
+.lijst a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.lijst h2 + p { margin-top: 0.5rem; max-width: 40em; }
+/* Naast elkaar zodra er plaats is, en dan vullen de panelen het scherm */
+@media (min-width: 48rem) {
+  main:has(> .lijst) { display: flex; flex-direction: column; padding-top: clamp(1.5rem, 6vh, 4.5rem); padding-bottom: 1.5rem; }
+  main:has(> .lijst) .paginakop { margin-bottom: clamp(1.25rem, 4vh, 2.5rem); }
+  .lijst { flex: 1; grid-template: 1fr auto / repeat(3, minmax(0, 1fr)); }
+  .lijst li { grid-row: span 2; display: grid; grid-template-rows: subgrid; gap: 0; } /* tekst overal op dezelfde hoogte */
+  .lijst__tekst { padding: clamp(1.25rem, 2.2vw, 1.75rem); }
+  .lijst li h2 { font-size: clamp(1.0625rem, 1.8vw, 1.25rem); }
+}
+
+/* Route: de loopbaan als haltes op een lijn van punten */
+.route { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+.route li { position: relative; padding: 0 0 2.75rem 3.25rem; }
+.route li::before { content: ""; position: absolute; left: 8px; top: 2rem; bottom: 0.4rem; width: 6px; background: radial-gradient(circle, var(--rand) 2.5px, transparent 3px) center top / 6px 10px repeat-y; }
+.route li::after { content: ""; position: absolute; left: 0; top: 0.1rem; width: 22px; height: 22px; background: var(--grond); border: 2px solid var(--wit); border-radius: 5px; }
+.route li.nu::after { background: var(--code); border-color: var(--code); }
+.route li.straks::after { border: 2px dashed var(--rand); }
+.route li:last-child { padding-bottom: 0; }
+.route li:last-child::before { display: none; }
+
+.kolommen { display: grid; gap: 3rem; }
+@media (min-width: 52rem) { .kolommen { grid-template-columns: 1fr 1fr; } }
+.feiten { margin: 0; }
+.feiten div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--lijn); }
+.feiten dt { color: var(--wit); font-weight: 600; }
+.feiten sup { vertical-align: 0.75em; color: var(--zacht); font-size: 0.6875rem; font-weight: 400; line-height: 0; white-space: nowrap; }
+.feiten dd { margin: 0; color: var(--zacht); text-align: right; }
+
+/* Lopende tekst */
+.tekst { max-width: 40em; }
+.tekst > * + * { margin-top: 1.2em; }
+.tekst > h2 { margin-top: 1.75em; }
+.tekst ul, .tekst ol { padding-left: 1.3em; }
+.tekst li + li { margin-top: 0.35em; }
+.tekst img { max-width: 100%; height: auto; border-radius: 12px; }
+code { font: inherit; color: var(--code); }
+pre { background: var(--vlak); border: 1px solid var(--lijn); padding: 1.1rem 1.25rem; border-radius: 12px; overflow-x: auto; }
+
+/* Contact */
+.formulier { display: grid; gap: 1.5rem; max-width: 40rem; }
+.formulier label { display: block; color: var(--wit); font-weight: 600; margin-bottom: 0.4rem; }
+.formulier input, .formulier textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  color: var(--wit);
+  background: var(--vlak);
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+}
+.formulier textarea { min-height: 11rem; resize: vertical; }
+.formulier [aria-invalid="true"] { border-color: var(--fout); }
+.fout { color: var(--fout); margin-top: 0.4rem; font-size: 0.9375rem; }
+
+.knop:disabled { color: #000; background: var(--zacht); cursor: wait; }
+.lokaas { position: absolute; left: -999rem; }
+
+[hidden] { display: none !important; }

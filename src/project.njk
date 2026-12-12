@@ -1,0 +1,29 @@
+---js
+{
+  layout: "base.njk",
+  pagina: "projecten",
+  pagination: {
+    data: "talen",
+    size: 1,
+    alias: "item",
+    // Maakt één pagina per project per taal, uit src/_data/teksten/.
+    before: (talen, data) =>
+      talen.flatMap((taal) => data.teksten[taal.code].projecten.lijst.map((project) => ({ taal, project }))),
+  },
+  permalink: "{{ item.taal.paden.projecten }}{{ item.project.slug }}/",
+}
+---
+<article>
+  <header class="paginakop">
+    <p class="meta">{{ item.project.periode }}</p>
+    <h1>{{ item.project.titel }}</h1>
+    <p class="intro">{{ item.project.beschrijving }}</p>
+  </header>
+  <div class="tekst">
+    {%- for deel in item.project.delen %}
+    <h2>{{ deel.kop }}</h2>
+    <p>{{ deel.tekst }}</p>
+    {%- endfor %}
+  </div>
+  <p class="terug"><a href="{{ item.taal.paden.projecten }}">{{ teksten[item.taal.code].projecten.alle }}</a></p>
+</article>

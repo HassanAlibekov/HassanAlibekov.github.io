@@ -1,0 +1,43 @@
+---
+layout: base.njk
+pagina: contact
+pagination:
+  data: talen
+  size: 1
+  alias: taal
+permalink: "{{ taal.paden.contact }}"
+---
+{% set t = teksten[taal.code].contact %}
+{% macro veld(naam, label, fout, soort, extra) %}
+  <div>
+    <label for="{{ naam }}">{{ label }}</label>
+    {%- if soort == "tekstvak" %}
+    <textarea id="{{ naam }}" name="{{ naam }}" required aria-describedby="{{ naam }}-fout" {{ extra | safe }}></textarea>
+    {%- else %}
+    <input id="{{ naam }}" type="{{ soort }}" required aria-describedby="{{ naam }}-fout" {{ extra | safe }}>
+    {%- endif %}
+    <p class="fout" id="{{ naam }}-fout" hidden>{{ fout }}</p>
+  </div>
+{% endmacro %}
+<header class="paginakop">
+  <h1>{{ t.titel }}</h1>
+  <p class="intro">{{ t.intro }}</p>
+</header>
+
+<form class="formulier" id="contactformulier" action="https://formsubmit.co/{{ site.formulier }}" method="post" data-email="{{ site.email }}" data-bezig="{{ t.bezig }}">
+  {{ veld("naam", t.naam, t.naamFout, "text", 'name="naam" autocomplete="name" maxlength="100"') }}
+  {{ veld("email", t.email, t.emailFout, "email", 'name="email" autocomplete="email" maxlength="200"') }}
+  {{ veld("onderwerp", t.onderwerp, t.onderwerpFout, "text", 'name="_subject" maxlength="150"') }}
+  {{ veld("bericht", t.bericht, t.berichtFout, "tekstvak", 'maxlength="5000"') }}
+  <div class="lokaas" aria-hidden="true">
+    <input name="_honey" tabindex="-1" autocomplete="off">
+  </div>
+  <button class="knop" type="submit">{{ t.verstuur }}</button>
+  <div role="status">
+    <p id="gelukt" hidden>{{ t.gelukt }}</p>
+    <p id="mislukt" hidden>{{ t.mislukt }} <a id="zelf-mailen" href="mailto:{{ site.email }}">{{ t.zelfMailen }}</a>.</p>
+  </div>
+  <p class="meta">{{ t.privacy }}</p>
+</form>
+
+<script type="module" src="/assets/contact.js"></script>

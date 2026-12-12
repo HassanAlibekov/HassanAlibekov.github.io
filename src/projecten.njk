@@ -1,0 +1,27 @@
+---
+layout: base.njk
+pagina: projecten
+pagination:
+  data: talen
+  size: 1
+  alias: taal
+permalink: "{{ taal.paden.projecten }}"
+---
+{% set t = teksten[taal.code].projecten %}
+<header class="paginakop">
+  <h1>{{ t.titel }}</h1>
+</header>
+<ul class="lijst">
+  {%- for project in t.lijst %}
+  <li>
+    <div class="lijst__beeld"><canvas data-tekening="{{ project.slug }}" aria-hidden="true"></canvas></div>
+    <div class="lijst__tekst">
+      <p class="meta">{{ project.periode }}</p>
+      <h2><a href="{{ taal.paden.projecten }}{{ project.slug }}/">{{ project.titel }}</a></h2>
+      <p>{{ project.beschrijving }}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
+
+<script type="module" src="/assets/tekeningen.js"></script>
