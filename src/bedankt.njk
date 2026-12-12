@@ -1,0 +1,14 @@
+---
+layout: base.njk
+pagina: contact
+pagination:
+  data: talen
+  size: 1
+  alias: taal
+permalink: "{{ taal.paden.contact }}ok/"
+---
+{% set t = teksten[taal.code].contact %}
+<header class="paginakop">
+  <h1>{{ t.bedankt }}</h1>
+  <p class="intro">{{ t.gelukt }}</p>
+</header>

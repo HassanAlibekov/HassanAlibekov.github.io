@@ -8,11 +8,13 @@ pagination:
 permalink: "{{ taal.paden.contact }}"
 ---
 {% set t = teksten[taal.code].contact %}
+{# Deze namen staan in de mail, ook in de kopie voor de bezoeker. FormSubmit heeft "email" nodig om te antwoorden. #}
+{% set namen = { naam: "naam", bericht: "bericht" } if taal.code == "nl" else { naam: "name", bericht: "message" } %}
 {% macro veld(naam, label, fout, soort, extra) %}
   <div>
     <label for="{{ naam }}">{{ label }}</label>
     {%- if soort == "tekstvak" %}
-    <textarea id="{{ naam }}" name="{{ naam }}" required aria-describedby="{{ naam }}-fout" {{ extra | safe }}></textarea>
+    <textarea id="{{ naam }}" required aria-describedby="{{ naam }}-fout" {{ extra | safe }}></textarea>
     {%- else %}
     <input id="{{ naam }}" type="{{ soort }}" required aria-describedby="{{ naam }}-fout" {{ extra | safe }}>
     {%- endif %}
@@ -24,19 +26,20 @@ permalink: "{{ taal.paden.contact }}"
   <p class="intro">{{ t.intro }}</p>
 </header>
 
-<form class="formulier" id="contactformulier" action="https://formsubmit.co/{{ site.formulier }}" method="post" data-email="{{ site.email }}" data-bezig="{{ t.bezig }}">
-  {{ veld("naam", t.naam, t.naamFout, "text", 'name="naam" autocomplete="name" maxlength="100"') }}
+<form class="formulier" id="contactformulier" action="https://formsubmit.co/{{ site.formulier }}" method="post">
+  {{ veld("naam", t.naam, t.naamFout, "text", 'name="' + namen.naam + '" autocomplete="name" maxlength="100"') }}
   {{ veld("email", t.email, t.emailFout, "email", 'name="email" autocomplete="email" maxlength="200"') }}
   {{ veld("onderwerp", t.onderwerp, t.onderwerpFout, "text", 'name="_subject" maxlength="150"') }}
-  {{ veld("bericht", t.bericht, t.berichtFout, "tekstvak", 'maxlength="5000"') }}
+  {{ veld("bericht", t.bericht, t.berichtFout, "tekstvak", 'name="' + namen.bericht + '" maxlength="5000"') }}
   <div class="lokaas" aria-hidden="true">
     <input name="_honey" tabindex="-1" autocomplete="off">
   </div>
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_autoresponse" value="{{ t.kopie }}">
+  {%- if site.url %}
+  <input type="hidden" name="_next" value="{{ site.url }}{{ taal.paden.contact }}ok/">
+  {%- endif %}
   <button class="knop" type="submit">{{ t.verstuur }}</button>
-  <div role="status">
-    <p id="gelukt" hidden>{{ t.gelukt }}</p>
-    <p id="mislukt" hidden>{{ t.mislukt }} <a id="zelf-mailen" href="mailto:{{ site.email }}">{{ t.zelfMailen }}</a>.</p>
-  </div>
   <p class="meta">{{ t.privacy }}</p>
 </form>
 

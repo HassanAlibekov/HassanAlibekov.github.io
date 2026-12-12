@@ -64,9 +64,9 @@ export default {
       },
       {
         slug: "heraanbiedingen",
-        periode: "Cebeo, 2026",
+        periode: "2026",
         titel: "Automating repeat deliveries",
-        beschrijving: "Offering materials for delivery again at Cebeo, automated.",
+        beschrijving: "Delivering materials a second time, but automated.",
         delen: [
           { kop: "The problem", tekst: "Materials that have to be offered for delivery a second time also have to be processed and scheduled again. By hand, that is the same work every time." },
           { kop: "What it does", tekst: "As a transport planner at Cebeo I automate these repeat deliveries, so the steps that always come back no longer have to be done by hand." },
@@ -99,10 +99,9 @@ export default {
     bericht: "Message",
     berichtFout: "Write a message.",
     verstuur: "Send message",
-    bezig: "Sending…",
-    gelukt: "Thank you, your message has been sent.",
-    mislukt: "Your message was not sent. Try again or",
-    zelfMailen: "use your own email app",
-    privacy: "Your message reaches my mailbox through FormSubmit, which stores it for 30 days.",
+    bedankt: "Thank you!",
+    gelukt: "Your message has been sent. You’ll get a copy in your own mailbox; check your spam folder too.",
+    kopie: "Thank you for your message. I’ll reply by email. Below is a copy of what you sent. Khasan Alibekov", // in de mail die de bezoeker krijgt
+    privacy: "Your message reaches my mailbox through FormSubmit, which stores it for 30 days. You’ll get a copy by email.",
   },
 };

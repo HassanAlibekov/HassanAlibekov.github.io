@@ -269,7 +269,6 @@ pre { background: var(--vlak); border: 1px solid var(--lijn); padding: 1.1rem 1.
 .formulier [aria-invalid="true"] { border-color: var(--fout); }
 .fout { color: var(--fout); margin-top: 0.4rem; font-size: 0.9375rem; }
 
-.knop:disabled { color: #000; background: var(--zacht); cursor: wait; }
 .lokaas { position: absolute; left: -999rem; }
 
 [hidden] { display: none !important; }

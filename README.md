@@ -37,12 +37,12 @@ Staat een project bij `ladend` in `src/_data/site.js`, dan opent het niet: een k
 
 Berichten gaan via [FormSubmit](https://formsubmit.co) naar het adres bij `formulier` in `src/_data/site.js`. Bij het allereerste bericht stuurt FormSubmit een bevestigingsmail: klik daarin op de link, anders komen er geen berichten aan. Test het formulier opnieuw zodra de site online staat, want het kan zijn dat je dan nog eens moet bevestigen.
 
-In die mail staat ook een code. Zet je die bij `formulier`, dan staat je e-mailadres niet meer in het formulier zelf.
+De bezoeker krijgt automatisch een kopie. Dat werkt alleen als de browser het formulier gewoon verstuurt, met de robotcontrole van FormSubmit erbij; daarna komt de bezoeker op de bedankpagina (`src/bedankt.njk`).
 
-## Later gratis online zetten
+In de bevestigingsmail staat ook een code. Zet je die bij `formulier`, dan staat je e-mailadres niet meer in het formulier zelf.
 
-1. Maak op GitHub een **openbare** repository. Noem ze `jouwgebruikersnaam.github.io` voor het kortste adres.
-2. Kies in die repository bij Settings → Pages → Source voor **GitHub Actions**.
-3. Commit en push dit project naar de branch `main`. Vanaf dan publiceert elke push de site.
+## Online zetten
+
+De site staat op https://hassanalibekov.github.io. Elke push naar `main` publiceert ze opnieuw; dat duurt ongeveer een minuut.
 
 Alles wat je pusht is openbaar. Pdf's staan in `.gitignore`, omdat het cv een adres en telefoonnummer bevat.

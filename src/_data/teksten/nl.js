@@ -65,9 +65,9 @@ export default {
       },
       {
         slug: "heraanbiedingen",
-        periode: "Cebeo, 2026",
+        periode: "2026",
         titel: "Automatisering van heraanbiedingen",
-        beschrijving: "Het opnieuw aanbieden van materiaal bij Cebeo, geautomatiseerd.",
+        beschrijving: "Materiaal opnieuw aanbieden, maar dan automatisch.",
         delen: [
           { kop: "Het probleem", tekst: "Materiaal dat een tweede keer aangeboden moet worden, moet ook opnieuw verwerkt en ingepland worden. Met de hand is dat telkens hetzelfde werk." },
           { kop: "Wat het doet", tekst: "Als transportplanner bij Cebeo automatiseer ik die heraanbiedingen, zodat de stappen die altijd terugkomen niet meer met de hand hoeven." },
@@ -100,10 +100,9 @@ export default {
     bericht: "Bericht",
     berichtFout: "Schrijf een bericht.",
     verstuur: "Verstuur bericht",
-    bezig: "Versturen…",
-    gelukt: "Bedankt, je bericht is verstuurd.",
-    mislukt: "Je bericht is niet verstuurd. Probeer het opnieuw of",
-    zelfMailen: "gebruik je eigen mailprogramma",
-    privacy: "Je bericht gaat via FormSubmit naar mijn mailbox. Die dienst bewaart het 30 dagen.",
+    bedankt: "Bedankt!",
+    gelukt: "Je bericht is verstuurd. Je krijgt een kopie in je eigen mailbox; kijk ook even bij spam.",
+    kopie: "Bedankt voor je bericht. Ik antwoord per e-mail. Hieronder vind je een kopie van wat je stuurde. Khasan Alibekov", // in de mail die de bezoeker krijgt
+    privacy: "Je bericht gaat via FormSubmit naar mijn mailbox, en jij krijgt een kopie per e-mail. Die dienst bewaart het 30 dagen.",
   },
 };

@@ -64,9 +64,9 @@ export default {
       },
       {
         slug: "heraanbiedingen",
-        periode: "Cebeo, 2026",
+        periode: "2026",
         titel: "Automatisation des secondes présentations",
-        beschrijving: "Présenter à nouveau le matériel à la livraison chez Cebeo, de façon automatisée.",
+        beschrijving: "Présenter à nouveau le matériel, mais de façon automatique.",
         delen: [
           { kop: "Le problème", tekst: "Le matériel qui doit être présenté une seconde fois à la livraison doit aussi être traité et planifié à nouveau. À la main, c’est chaque fois le même travail." },
           { kop: "Ce que ça fait", tekst: "Chez Cebeo, j’automatise ces secondes présentations, pour que les étapes qui reviennent toujours ne se fassent plus à la main." },
@@ -99,10 +99,9 @@ export default {
     bericht: "Message",
     berichtFout: "Écrivez un message.",
     verstuur: "Envoyer le message",
-    bezig: "Envoi…",
-    gelukt: "Merci, votre message a été envoyé.",
-    mislukt: "Votre message n’a pas été envoyé. Réessayez ou",
-    zelfMailen: "utilisez votre propre messagerie",
-    privacy: "Votre message arrive dans ma boîte mail via FormSubmit, qui le conserve 30 jours.",
+    bedankt: "Merci !",
+    gelukt: "Votre message a été envoyé. Vous en recevrez une copie par e-mail ; vérifiez aussi vos spams.",
+    kopie: "Merci pour votre message. Je réponds par e-mail. Voici une copie de ce que vous avez envoyé. Khasan Alibekov", // in de mail die de bezoeker krijgt
+    privacy: "Votre message arrive dans ma boîte mail via FormSubmit, qui le conserve 30 jours. Vous en recevez une copie par e-mail.",
   },
 };
