@@ -9,7 +9,7 @@
 {%- endif -%}
 {%- set soort = pagina or "home" -%}
 <!doctype html>
-<html lang="{{ taal.code }}">
+<html lang="{{ taal.code }}"{% if site.bouw %} data-bouw="{{ site.bouw }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,6 +29,9 @@
   <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/style.css' | versie }}">
   <script type="module" src="{{ '/assets/taalkeuze.js' | versie }}"></script>
+  {%- if site.bouw %}
+  <script type="module" src="{{ '/assets/vernieuw.js' | versie }}"></script>
+  {%- endif %}
 </head>
 <body{% if pagina == "home" %} class="thuis"{% endif %}>
   <a class="skip" href="#inhoud">{{ t.hulp.inhoud }}</a>
